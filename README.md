@@ -1,4 +1,3 @@
-# Trabalho-Final-Processamento-de-Imagem
 # Inspeção de Superfícies Metálicas por Processamento de Imagens
 
 ## Descrição do problema
