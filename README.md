@@ -74,3 +74,61 @@ Entre as técnicas investigadas estão:
 * classificação utilizando técnicas de aprendizado de máquina.
 
 Os resultados serão avaliados por meio de análises **visuais e quantitativas**, permitindo verificar o comportamento das diferentes técnicas aplicadas às imagens do dataset.
+
+
+## Estrutura do Projeto
+
+```text
+Trabalho-Final-Processamento-de-Imagem/
+│
+├── dataset/                              # Diretório para as imagens do NEU Surface Defect Database
+│   ├── crazing/                          # Classe Cr (300 imagens)
+│   ├── inclusion/                        # Classe In (300 imagens)
+│   ├── patches/                          # Classe Pa (300 imagens)
+│   ├── pitted_surface/                   # Classe PS (300 imagens)
+│   ├── rolled_in_scale/                  # Classe RS (300 imagens)
+│   └── scratches/                        # Classe Sc (300 imagens)
+│
+├── pipeline_inspecao_metalica.ipynb      # Notebook principal com todas as implementações manuais e ML
+├── requirements.txt                      # Dependências do projeto
+└── README.md                             # Documentação do projeto
+```
+
+## Instruções de Execução
+
+### 1. Criar e ativar o ambiente virtual (`venv`)
+
+No terminal (PowerShell no Windows), dentro da pasta raiz do projeto:
+
+```powershell
+# Criar o ambiente virtual
+python -m venv venv
+
+# Ativar o ambiente virtual (Windows PowerShell)
+.\venv\Scripts\Activate.ps1
+
+# Caso esteja no Linux/macOS:
+# source venv/bin/activate
+```
+
+### 2. Instalar as dependências
+
+Com o ambiente virtual ativo, instale os pacotes listados no `requirements.txt`:
+
+```powershell
+pip install -r requirements.txt
+```
+
+### 3. Preparar o Dataset
+
+1. Baixe o **NEU Surface Defect Database** pelo [link do Kaggle](https://www.kaggle.com/datasets/kaustubhdikshit/neu-surface-defect-database).
+2. Coloque as imagens de cada classe dentro das respectivas subpastas em `dataset/` (`crazing`, `inclusion`, `patches`, `pitted_surface`, `rolled_in_scale`, `scratches`).
+   * *Dica:* O notebook possui uma função utilitária (`organizar_dataset_neu`) que organiza automaticamente os arquivos caso você extraia o `.zip` do Kaggle em uma pasta temporária, além de contar com um gerador sintético de fallback para testar todas as células imediatamente mesmo antes do download.
+
+### 4. Executar o Jupyter Notebook
+
+Abra o arquivo `pipeline_inspecao_metalica.ipynb` no VS Code / Antigravity (selecionando o kernel Python da pasta `venv`) ou inicie o servidor Jupyter:
+
+```powershell
+jupyter notebook pipeline_inspecao_metalica.ipynb
+```

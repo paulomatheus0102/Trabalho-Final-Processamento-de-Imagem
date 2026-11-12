@@ -1,0 +1,19 @@
+# Ambiente virtual
+venv/
+.venv/
+env/
+
+# Python e Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Imagens do dataset (mantendo a estrutura de pastas com .gitkeep)
+dataset/*/*
+!dataset/*/.gitkeep
+
+# Resultados gerados localmente (opcional)
+*.pyc
+.DS_Store
+Thumbs.db
