@@ -41,11 +41,11 @@ https://faculty.neu.edu.cn/songkc/en/zdylm/263265/
 
 ## Organização do dataset
 
-O notebook lê as imagens diretamente da pasta `NEU-DET` do Kaggle, colocada na raiz do projeto, mantendo a estrutura original:
+O notebook lê as imagens diretamente da pasta `NEU-DET` do Kaggle:
 
 ```text
 NEU-DET/
-├── train/                 # Conjunto de treino (240 imagens por classe, 1.440 no total)
+├── train/                
 │   ├── images/
 │   │   ├── crazing/
 │   │   ├── inclusion/
@@ -87,11 +87,11 @@ Os resultados serão avaliados por meio de análises **visuais e quantitativas**
 ```text
 Trabalho-Final-Processamento-de-Imagem/
 │
-├── NEU-DET/                              # Dataset do Kaggle (baixado localmente, ignorado pelo git)
+├── NEU-DET/                              # Dataset do Kaggle 
 │   ├── train/images/<classe>/            # Treino: 240 imagens por classe
 │   └── validation/images/<classe>/       # Teste: 60 imagens por classe
 │
-├── pipeline_inspecao_metalica.ipynb      # Notebook principal com todas as implementações manuais e ML
+├── pipeline.ipynb      # Notebook principal com todas as implementações e ML
 ├── features_neu_dataset.csv              # Características extraídas (gerado pelo notebook)
 ├── requirements.txt                      # Dependências do projeto
 └── README.md                             # Documentação do projeto
