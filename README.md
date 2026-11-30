@@ -41,20 +41,26 @@ https://faculty.neu.edu.cn/songkc/en/zdylm/263265/
 
 ## Organização do dataset
 
-As imagens utilizadas no projeto devem ser organizadas de acordo com suas respectivas classes:
+O notebook lê as imagens diretamente da pasta `NEU-DET` do Kaggle, colocada na raiz do projeto, mantendo a estrutura original:
 
 ```text
-dataset/
-│
-├── crazing/
-├── inclusion/
-├── patches/
-├── pitted_surface/
-├── rolled_in_scale/
-└── scratches/
+NEU-DET/
+├── train/                 # Conjunto de treino (240 imagens por classe, 1.440 no total)
+│   ├── images/
+│   │   ├── crazing/
+│   │   ├── inclusion/
+│   │   ├── patches/
+│   │   ├── pitted_surface/
+│   │   ├── rolled-in_scale/
+│   │   └── scratches/
+│   └── annotations/       # Anotações XML (não utilizadas)
+└── validation/            # Conjunto de teste (60 imagens por classe, 360 no total)
+    ├── images/
+    │   └── ...            # Mesmas 6 subpastas de classe
+    └── annotations/
 ```
 
-Cada pasta contém as imagens pertencentes à respectiva classe de defeito.
+A divisão treino/teste usada nos experimentos é a divisão oficial do Kaggle: `train/` para treino e `validation/` para o teste final.
 
 ## Objetivo do projeto
 
@@ -81,15 +87,12 @@ Os resultados serão avaliados por meio de análises **visuais e quantitativas**
 ```text
 Trabalho-Final-Processamento-de-Imagem/
 │
-├── dataset/                              # Diretório para as imagens do NEU Surface Defect Database
-│   ├── crazing/                          # Classe Cr (300 imagens)
-│   ├── inclusion/                        # Classe In (300 imagens)
-│   ├── patches/                          # Classe Pa (300 imagens)
-│   ├── pitted_surface/                   # Classe PS (300 imagens)
-│   ├── rolled_in_scale/                  # Classe RS (300 imagens)
-│   └── scratches/                        # Classe Sc (300 imagens)
+├── NEU-DET/                              # Dataset do Kaggle (baixado localmente, ignorado pelo git)
+│   ├── train/images/<classe>/            # Treino: 240 imagens por classe
+│   └── validation/images/<classe>/       # Teste: 60 imagens por classe
 │
 ├── pipeline_inspecao_metalica.ipynb      # Notebook principal com todas as implementações manuais e ML
+├── features_neu_dataset.csv              # Características extraídas (gerado pelo notebook)
 ├── requirements.txt                      # Dependências do projeto
 └── README.md                             # Documentação do projeto
 ```
@@ -122,8 +125,9 @@ pip install -r requirements.txt
 ### 3. Preparar o Dataset
 
 1. Baixe o **NEU Surface Defect Database** pelo [link do Kaggle](https://www.kaggle.com/datasets/kaustubhdikshit/neu-surface-defect-database).
-2. Coloque as imagens de cada classe dentro das respectivas subpastas em `dataset/` (`crazing`, `inclusion`, `patches`, `pitted_surface`, `rolled_in_scale`, `scratches`).
-   * *Dica:* O notebook possui uma função utilitária (`organizar_dataset_neu`) que organiza automaticamente os arquivos caso você extraia o `.zip` do Kaggle em uma pasta temporária, além de contar com um gerador sintético de fallback para testar todas as células imediatamente mesmo antes do download.
+2. Extraia o `.zip` e mova a pasta `NEU-DET` (que contém `train/` e `validation/`) para a raiz do projeto, sem alterar sua estrutura interna.
+   * O notebook **interrompe a execução com erro** se a pasta não for encontrada ou estiver incompleta; não há dados sintéticos de substituição.
+   * A pasta `NEU-DET/` está no `.gitignore` e não deve ser versionada.
 
 ### 4. Executar o Jupyter Notebook
 

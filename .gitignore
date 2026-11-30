@@ -9,9 +9,8 @@ __pycache__/
 *$py.class
 .ipynb_checkpoints/
 
-# Imagens do dataset (mantendo a estrutura de pastas com .gitkeep)
-dataset/*/*
-!dataset/*/.gitkeep
+# Dataset NEU-DET do Kaggle
+NEU-DET/
 
 # Resultados gerados localmente (opcional)
 *.pyc
