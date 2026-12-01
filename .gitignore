@@ -9,9 +9,6 @@ __pycache__/
 *$py.class
 .ipynb_checkpoints/
 
-# Dataset NEU-DET do Kaggle
-NEU-DET/
-
 # Resultados gerados localmente (opcional)
 *.pyc
 .DS_Store
