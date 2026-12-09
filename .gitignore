@@ -10,6 +10,7 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Arquivos auxiliares da compilação LaTeX (artigo/)
+artigo*
 artigo/*.aux
 artigo/*.bbl
 artigo/*.blg
